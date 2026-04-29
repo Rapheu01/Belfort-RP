@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Belfort RP Roblox</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 35px;
+    background: #020617;
+    border-bottom: 2px solid #38bdf8;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 42px;
+    color: #38bdf8;
+}
+
+/* NAV */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    background: #1e293b;
+    padding: 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    background: #334155;
+    border-radius: 8px;
+}
+
+/* SECTIONS */
+section {
+    padding: 50px;
+    text-align: center;
+}
+
+/* CARD */
+.card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 12px;
+    width: 360px;
+    margin: 15px auto;
+}
+
+/* BUTTON */
+.btn {
+    padding: 10px 18px;
+    background: #38bdf8;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.btn:hover {
+    background: #0ea5e9;
+}
+
+/* STATUS */
+.status {
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.online { background: #14532d; color: #4ade80; }
+.maintenance { background: #3b2f00; color: #facc15; }
+.offline { background: #3f1d1d; color: #f87171; }
+
+/* JOBS */
+.jobs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.job {
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 12px;
+    width: 200px;
+}
+
+/* ADMIN PANEL */
+#adminPanel {
+    display: none;
+    margin-top: 15px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #020617;
+    color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>BELFORT RP</h1>
+</header>
+
+<nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#jobs">Jobs</a>
+    <a href="#statut">Statut</a>
+</nav>
+
+<section id="accueil">
+    <h2>Bienvenue sur Belfort RP</h2>
+    <p>Serveur Roblox Roleplay sérieux</p>
+
+    <a class="btn" href="https://discord.gg/nmaPH7SJPW">Discord</a>
+</section>
+
+<!-- JOBS -->
+<section id="jobs">
+    <h2>💼 Jobs</h2>
+
+    <div class="jobs">
+        <div class="job">👮 Police</div>
+        <div class="job">🚑 EMS</div>
+        <div class="job">💼 Civil</div>
+        <div class="job">🔫 Criminel</div>
+    </div>
+</section>
+
+<!-- STATUT -->
+<section id="statut">
+    <h2>📡 Statut serveur</h2>
+
+    <div class="card">
+
+        <div class="status online" id="serverStatus">
+            🟢 EN LIGNE
+        </div>
+
+        <p id="statusText">Serveur ouvert</p>
+
+        <button class="btn" onclick="loginAdmin()">🔐 Mode admin</button>
+
+        <div id="adminPanel">
+            <button class="btn" onclick="setStatus('online')">En ligne</button>
+            <button class="btn" onclick="setStatus('maintenance')">Maintenance</button>
+            <button class="btn" onclick="setStatus('offline')">Fermé</button>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © 2026 Belfort RP
+</footer>
+
+<script>
+
+function loginAdmin() {
+    let pass = prompt("Mot de passe admin ?");
+
+    if (pass === "BFRP-2026") {
+        document.getElementById("adminPanel").style.display = "block";
+        alert("Accès admin OK");
+    } else {
+        alert("Mot de passe incorrect");
+    }
+}
+
+function setStatus(type) {
+    let status = document.getElementById("serverStatus");
+    let text = document.getElementById("statusText");
+
+    if (type === "online") {
+        status.className = "status online";
+        status.textContent = "🟢 EN LIGNE";
+        text.textContent = "Serveur ouvert";
+    }
+
+    if (type === "maintenance") {
+        status.className = "status maintenance";
+        status.textContent = "🟡 MAINTENANCE";
+        text.textContent = "Serveur en maintenance";
+    }
+
+    if (type === "offline") {
+        status.className = "status offline";
+        status.textContent = "🔴 FERMÉ";
+        text.textContent = "Serveur fermé";
+    }
+}
+
+</script>
+
+</body>
+</html>
